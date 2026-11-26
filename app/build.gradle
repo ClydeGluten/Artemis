@@ -11,8 +11,10 @@ android {
         minSdk 21
         targetSdk 34
 
-        versionName "12.1.250118"
-        versionCode = 43
+        versionName "12.1.250118-clydegluten.1"
+        versionCode = 44
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // Generate native debug symbols to allow Google Play to symbolicate our native crashes
         ndk.debugSymbolLevel = 'FULL'
@@ -89,12 +91,14 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix ".noirdebug"
+            applicationIdSuffix ".noirdebug.clydegluten"
             resValue "string", "app_label", "Diana"
             resValue "string", "app_label_root", "Diana (Root)"
             resValue "string", "app_label_game", "Diana (Game)"
 
-            minifyEnabled true
+            // Instrumentation helpers call library APIs unused by the app itself.
+            // Keep those APIs available in debug; release builds remain minified.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
         release {
@@ -128,7 +132,7 @@ android {
             // is to please change the applicationId before you publish.
             //
             // TL;DR: Leave the following line alone!
-            applicationIdSuffix ".noir"
+            applicationIdSuffix ".noir.clydegluten"
             resValue "string", "app_label", "Artemis"
             resValue "string", "app_label_root", "Artemis (Root)"
             resValue "string", "app_label_game", "Artemis (Game)"
@@ -158,4 +162,10 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.preference:preference:1.2.1'
     implementation 'com.github.ByteHamster:SearchPreference:v2.5.1'
+
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation 'com.squareup.okhttp3:okhttp-tls:4.12.0'
 }

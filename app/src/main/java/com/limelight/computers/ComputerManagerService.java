@@ -554,7 +554,9 @@ public class ComputerManagerService extends Service {
                     PlatformBinding.getCryptoProvider(ComputerManagerService.this));
 
             CloudgameService service = null;
-            boolean          canServeCloudgame = details.state == ComputerDetails.State.ONLINE && !details.cloudgameJWTToken.isEmpty();
+            boolean canServeCloudgame = details.state == ComputerDetails.State.ONLINE &&
+                    details.HasCloudgameService() && details.cloudgameAddress != null &&
+                    details.cloudgameJWTToken != null && !details.cloudgameJWTToken.isEmpty();
 
             if (canServeCloudgame) {
                 service = new CloudgameService(details.cloudgameAddress, details.cloudgameJWTToken);
@@ -886,9 +888,12 @@ public class ComputerManagerService extends Service {
                             NvHTTP http = new NvHTTP(ServerHelper.getCurrentAddressFromComputer(computer), computer.httpsPort, idManager.getUniqueId(),
                                     computer.serverCert, PlatformBinding.getCryptoProvider(ComputerManagerService.this));
 
-                            CloudgameService service = new CloudgameService(computer.cloudgameAddress, computer.cloudgameJWTToken);
+                            // Sunshine and standard Apollo hosts do not advertise a Cloudgame
+                            // endpoint. Check before constructing the client, which requires an address.
+                            CloudgameService service = computer.HasCloudgameService() && computer.cloudgameAddress != null ?
+                                    new CloudgameService(computer.cloudgameAddress, computer.cloudgameJWTToken) : null;
 
-                            boolean hasCloudgameService = computer.HasCloudgameService() && service.IsServiceValid();
+                            boolean hasCloudgameService = service != null && service.IsServiceValid();
 
                             String appList;
                             if (tuple != null) {

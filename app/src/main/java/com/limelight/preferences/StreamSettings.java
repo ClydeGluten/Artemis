@@ -804,6 +804,13 @@ public class StreamSettings extends AppCompatActivity implements SearchPreferenc
                 });
             }
 
+            // Preserve the upstream credit in every locale and append the patch attribution.
+            Preference releasePreference = findPreference("option_software_release");
+            if (releasePreference != null) {
+                releasePreference.setSummary(releasePreference.getSummary() + "\n\n" +
+                        getString(R.string.patch_credit));
+            }
+
             _pref = findPreference("pref_debug_info");
             if (_pref != null) {
                 _pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {

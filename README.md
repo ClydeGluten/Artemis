@@ -72,6 +72,13 @@ The main repo had stayed silent for 5 months, with nobody actually responding to
 * In moonlight-android/, create a file called ‘local.properties’. Add an ‘ndk.dir=’ property to the local.properties file and set it equal to your NDK directory.
 * Build the APK using Android Studio or gradle
 
+## Sunshine compatibility patch
+
+The Sunshine compatibility patch is based on MobinYengejehi's `dev` branch, which
+contains the Cloudgame features shipped in `ArtemisCloudgame.apk`. See
+[the patch and build notes](docs/sunshine-patch.md) for the fix, verification and
+installation instructions. All upstream features, licenses and credits are retained.
+
 ## Authors
 
 * [Cameron Gutman](https://github.com/cgutman)  
@@ -81,3 +88,5 @@ The main repo had stayed silent for 5 months, with nobody actually responding to
 
 Moonlight is the work of students at [Case Western](http://case.edu) and was
 started as a project at [MHacks](http://mhacks.org).
+
+patched by ClydeGluten using Codex

@@ -1,5 +1,8 @@
 # built application files
 *.apk
+*.apk.idsig
+*.jks
+*.keystore
 *.ap_
 *.aab
 output.json
